@@ -371,17 +371,14 @@ codex/
 **go.mod:**
 ```
 require (
-    github.com/bradfitz/gomemcache v0.0.0-20250403215159-8d39553ac7cf
     github.com/golang/snappy v1.0.0
     github.com/klauspost/compress v1.18.1
-    github.com/redis/go-redis/v9 v9.16.0
 )
 ```
 
 **Observations:**
-- ⚠️ Dependencies for memcache and redis seem unnecessary for core DB functionality
-- These appear to be unused or left from exploration
-- **Recommendation:** Remove if not used in the main library
+- ✅ Compression dependencies are vendored for offline builds
+- ✅ Redis and Memcached comparison command and clients were removed
 
 **Standard Library Usage:**
 - ✅ Excellent use of Go standard library
@@ -521,11 +518,10 @@ root/
 1. ❌ **Backup file permissions** (0644 → 0600)
 
 ### Priority 2: Important (Should Fix Before v1.1)
-1. ⚠️ Remove unused dependencies (memcache, redis from go.mod)
-2. ⚠️ Add SECURITY.md policy document
-3. ⚠️ Add CONTRIBUTING.md guidelines
-4. ⚠️ Create GitHub Actions CI/CD pipeline
-5. ⚠️ Improve storage layer test coverage (64.2% → 85%+)
+1. ⚠️ Add SECURITY.md policy document
+2. ⚠️ Add CONTRIBUTING.md guidelines
+3. ⚠️ Create GitHub Actions CI/CD pipeline
+4. ⚠️ Improve storage layer test coverage (64.2% → 85%+)
 
 ### Priority 3: Enhancements (For v1.1+)
 1. 🟢 Add key rotation helper methods
@@ -678,10 +674,7 @@ Looking for feedback from the Go community!
    if err := os.WriteFile(newBackupPath, data, 0600); err != nil {
    ```
 
-2. **🟡 IMPORTANT:** Remove unused dependencies from go.mod
-   - `bradfitz/gomemcache` - appears unused
-   - `redis/go-redis/v9` - appears unused
-   - Keep: `golang/snappy`, `klauspost/compress` (used by compression package)
+2. **✅ COMPLETE:** Remove the server-backed comparison benchmark and vendor the compression modules for offline builds
 
 3. **🟡 IMPORTANT:** Create SECURITY.md
    - Document security model

@@ -1,6 +1,6 @@
 # Benchmarking Guide
 
-This document explains how to run benchmarks and compare CodexDB with other solutions.
+This document explains how to run CodexDB's built-in benchmarks and performance tests.
 
 ## Built-in Benchmarks
 
@@ -64,62 +64,6 @@ Tests 1, 2, 4, 8, 16, and 32 concurrent workers.
 make performance-all
 ```
 
-## Comparison Benchmarks
-
-### Prerequisites
-
-To compare with Redis and Memcached, you need Docker installed.
-
-### Quick Comparison
-
-Compare CodexDB with Redis and Memcached (if running):
-
-```bash
-make benchmark-compare-quick
-```
-
-This runs 5,000 operations on each system.
-
-### Full Comparison
-
-Start Docker services and run full comparison:
-
-```bash
-make benchmark-compare
-```
-
-This will:
-1. Start Redis and Memcached in Docker
-2. Run 10,000 operations on each system
-3. Stop Docker services
-4. Display comparison table
-
-### Manual Comparison
-
-Build the comparison tool:
-
-```bash
-go build -o bin/benchmark-comparison ./cmd/benchmark-comparison
-```
-
-Start services manually:
-
-```bash
-docker-compose up -d
-```
-
-Run with custom parameters:
-
-```bash
-./bin/benchmark-comparison -ops 10000 -size 2048
-```
-
-Stop services:
-
-```bash
-docker-compose down
-```
-
 ## Configuration
 
 Performance tests use `codex/perf_config.json` for configuration. You can modify:
@@ -153,15 +97,6 @@ make test-examples
   - In-memory cache
   - Efficient lookups
 
-### Fair Comparisons
-
-When comparing with Redis/Memcached, consider:
-
-1. **Persistence**: CodexDB writes to disk; Redis/Memcached are in-memory
-2. **Encryption**: CodexDB encrypts data; others don't by default
-3. **Integrity**: CodexDB verifies checksums; others don't
-4. **Durability**: CodexDB survives restarts; in-memory stores don't
-
 ### Use Cases
 
 **Choose CodexDB when you need:**
@@ -171,12 +106,6 @@ When comparing with Redis/Memcached, consider:
 - Audit trails (ledger mode)
 - Automatic backups
 - Embedded database (no server)
-
-**Choose Redis/Memcached when you need:**
-- Maximum speed
-- Caching without persistence
-- Distributed setup
-- Complex data structures (Redis)
 
 ## Performance Tips
 
@@ -219,26 +148,6 @@ When comparing with Redis/Memcached, consider:
 3. Test without encryption:
    ```go
    store, err := codex.New("test.db") // No encryption
-   ```
-
-### Docker Issues
-
-If Redis/Memcached benchmarks fail:
-
-1. Check Docker is running:
-   ```bash
-   docker ps
-   ```
-
-2. Check ports aren't in use:
-   ```bash
-   lsof -i :6379  # Redis
-   lsof -i :11211 # Memcached
-   ```
-
-3. View Docker logs:
-   ```bash
-   docker-compose logs
    ```
 
 ## Continuous Benchmarking

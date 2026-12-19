@@ -153,27 +153,6 @@ performance-all: ## Run all performance tests
 	@$(MAKE) --no-print-directory performance-scaling
 	@echo "$(COLOR_GREEN)✓ All performance tests complete$(COLOR_RESET)"
 
-benchmark-compare: ## Compare CodexDB with Redis and Memcached
-	@echo "$(COLOR_BOLD)Building comparison benchmark...$(COLOR_RESET)"
-	@$(GO) build -o $(BUILD_DIR)/benchmark-comparison ./cmd/benchmark-comparison
-	@echo "$(COLOR_BOLD)Starting Docker services...$(COLOR_RESET)"
-	@docker-compose up -d
-	@echo "$(COLOR_YELLOW)Waiting for services to be ready...$(COLOR_RESET)"
-	@sleep 3
-	@echo "$(COLOR_BOLD)Running comparison benchmark...$(COLOR_RESET)"
-	@$(BUILD_DIR)/benchmark-comparison
-	@echo ""
-	@echo "$(COLOR_YELLOW)Stopping Docker services...$(COLOR_RESET)"
-	@docker-compose down
-	@echo "$(COLOR_GREEN)✓ Comparison complete$(COLOR_RESET)"
-
-benchmark-compare-quick: ## Quick comparison (5000 ops)
-	@echo "$(COLOR_BOLD)Building comparison benchmark...$(COLOR_RESET)"
-	@$(GO) build -o $(BUILD_DIR)/benchmark-comparison ./cmd/benchmark-comparison
-	@echo "$(COLOR_BOLD)Running quick comparison (5000 ops)...$(COLOR_RESET)"
-	@$(BUILD_DIR)/benchmark-comparison -ops 5000
-	@echo "$(COLOR_GREEN)✓ Quick comparison complete$(COLOR_RESET)"
-
 # Code quality targets
 lint: ## Run linter (golangci-lint)
 	@echo "$(COLOR_BOLD)Running linter...$(COLOR_RESET)"

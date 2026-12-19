@@ -208,7 +208,7 @@ cd examples/06_concurrent_access && go run main.go
 ### Prerequisites
 
 - **Go 1.24.4+** (check with `go version`)
-- **Minimal external dependencies** - a small set of vetted modules for compression (Snappy, Zstd); everything else uses the Go standard library
+- **Offline builds from this source tree** - Snappy and Zstandard modules are included under `vendor/`; Go 1.24.4+ uses them without network access
 
 ### Next Steps
 
@@ -1100,15 +1100,17 @@ This project is licensed under the Mozilla Public License Version 2.0. See the [
 
 ## 🗺️ Roadmap
 
-Future features under consideration:
+### Later
 
 - [ ] Transactions support
-- [ ] Query/filter capabilities
+- [ ] Query/filter language
 - [ ] TTL (Time-To-Live) for keys
 - [ ] Compression support
 - [ ] Migration tools
 - [ ] Metrics and monitoring hooks
 - [ ] Replication support
+- [ ] Sharding
+- [ ] Networking support
 
 ## ⚠️ Known Limitations
 

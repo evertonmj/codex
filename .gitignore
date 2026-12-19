@@ -61,3 +61,5 @@ sdk/python/dist/
 sdk/python/build/
 
 sdk/nodejs-native/build/
+
+codex-upload.zip

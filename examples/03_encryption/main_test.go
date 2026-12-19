@@ -29,11 +29,11 @@ func TestEncryptionExample(t *testing.T) {
 	}
 	defer store.Close()
 
-	// Store sensitive data
+	// Store sample data
 	secrets := map[string]string{
-		"api_key":     "sk_live_abc123xyz789",
-		"db_password": "super_secret_password",
-		"private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIE...",
+		"api_key":     "EXAMPLE_API_KEY",
+		"db_password": "EXAMPLE_PASSWORD",
+		"private_key": "EXAMPLE_PRIVATE_KEY",
 	}
 
 	for k, v := range secrets {

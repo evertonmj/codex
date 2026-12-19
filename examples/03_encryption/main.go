@@ -33,9 +33,9 @@ func main() {
 	// Store sensitive data
 	fmt.Println("\n3. Storing sensitive data...")
 	secrets := map[string]string{
-		"api_key":     "sk_live_test_test_apikey",
+		"api_key":     "TEST_API_KEY",
 		"db_password": "super_secret_password",
-		"private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIE...",
+		"private_key": "-----BEGIN RSA PRIVATE KEY-----\nTESTKEYTESTKEYTESTKEYMIIE...",
 	}
 
 	for key, value := range secrets {
